@@ -1,0 +1,426 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "seconds": 5.0,
+ "audio": "SONG.mp3",
+ "clips": {
+  "A": [
+   "FOOTAGE.mp4",
+   0,
+   0
+  ],
+  "B": [
+   "FOOTAGE.mp4",
+   0,
+   0
+  ],
+  "C": [
+   "FOOTAGE.mp4",
+   0,
+   0
+  ],
+  "D": [
+   "FOOTAGE.mp4",
+   0,
+   0
+  ],
+  "E": [
+   "FOOTAGE.mp4",
+   0,
+   0
+  ],
+  "F": [
+   "FOOTAGE.mp4",
+   0,
+   0
+  ],
+  "G": [
+   "FOOTAGE.mp4",
+   0,
+   0
+  ],
+  "H": [
+   "FOOTAGE.mp4",
+   0,
+   0
+  ],
+  "I": [
+   "FOOTAGE.mp4",
+   0,
+   0
+  ]
+ },
+ "timeline": [
+  {
+   "frames": 1,
+   "clip": "A"
+  },
+  {
+   "frames": 1,
+   "clip": "B",
+   "fx": "duo_yellow"
+  },
+  {
+   "frames": 1,
+   "clip": "B",
+   "src": [
+    0.2,
+    0.3
+   ]
+  },
+  {
+   "frames": 1,
+   "clip": "B",
+   "src": [
+    0.3,
+    0.4
+   ],
+   "fx": "sketch"
+  },
+  {
+   "frames": 2,
+   "clip": "A",
+   "fx": "streak"
+  },
+  {
+   "frames": 1,
+   "clip": "C",
+   "src": [
+    0.1,
+    0.2
+   ]
+  },
+  {
+   "frames": 1,
+   "clip": "C",
+   "src": [
+    0.2,
+    0.3
+   ],
+   "fx": "duo_blue"
+  },
+  {
+   "frames": 1,
+   "clip": "C",
+   "src": [
+    0.3,
+    0.4
+   ]
+  },
+  {
+   "frames": 1,
+   "clip": "D",
+   "src": [
+    0.1,
+    0.2
+   ],
+   "fx": "sketch"
+  },
+  {
+   "frames": 3,
+   "clip": "D",
+   "src": [
+    0.2,
+    0.45
+   ]
+  },
+  {
+   "frames": 1,
+   "clip": "D",
+   "src": [
+    0.45,
+    0.5
+   ],
+   "fx": "duo_blue"
+  },
+  {
+   "frames": 2,
+   "clip": "E",
+   "src": [
+    0.1,
+    0.4
+   ]
+  },
+  {
+   "frames": 1,
+   "clip": "E",
+   "src": [
+    0.4,
+    0.5
+   ],
+   "fx": "sketch"
+  },
+  {
+   "frames": 1,
+   "clip": "E",
+   "src": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "frames": 1,
+   "clip": "E",
+   "src": [
+    0.6,
+    0.7
+   ],
+   "fx": "pink"
+  },
+  {
+   "frames": 1,
+   "clip": "E",
+   "fx": "black"
+  },
+  {
+   "frames": 1,
+   "clip": "F",
+   "src": [
+    0,
+    0.05
+   ],
+   "fx": "streak_gray"
+  },
+  {
+   "frames": 28,
+   "clip": "F",
+   "src": [
+    0.05,
+    0.6
+   ],
+   "ease": "out",
+   "strobe": [
+    "A",
+    7
+   ],
+   "zoom": [
+    1.12,
+    1.0
+   ]
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0,
+    0.03
+   ],
+   "fx": "sketch"
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.03,
+    0.06
+   ],
+   "hud": 1
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.06,
+    0.09
+   ],
+   "fx": "sketch"
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.09,
+    0.12
+   ],
+   "hud": 1
+  },
+  {
+   "frames": 3,
+   "clip": "G",
+   "src": [
+    0.12,
+    0.2
+   ],
+   "split": "F",
+   "hud": 1
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.2,
+    0.22
+   ],
+   "fx": "duo_yellow"
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.22,
+    0.25
+   ],
+   "hud": 1
+  },
+  {
+   "frames": 2,
+   "clip": "G",
+   "src": [
+    0.25,
+    0.3
+   ],
+   "split": "H",
+   "fx": "sketch"
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.3,
+    0.32
+   ],
+   "hud": 1
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.32,
+    0.34
+   ],
+   "fx": "streak_gray"
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.34,
+    0.36
+   ],
+   "fx": "sketch"
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "fx": "black"
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.36,
+    0.38
+   ],
+   "hud": 1,
+   "hud_tint": [
+    255,
+    120,
+    220
+   ]
+  },
+  {
+   "frames": 9,
+   "clip": "G",
+   "src": [
+    0.38,
+    0.6
+   ],
+   "ease": "out",
+   "hud": 1
+  },
+  {
+   "frames": 1,
+   "clip": "G",
+   "src": [
+    0.6,
+    0.62
+   ],
+   "zoom": [
+    1.18,
+    1.18
+   ]
+  },
+  {
+   "frames": 1,
+   "clip": "H",
+   "src": [
+    0,
+    0.05
+   ],
+   "fx": "bloom"
+  },
+  {
+   "frames": 24,
+   "clip": "H",
+   "src": [
+    0.05,
+    0.7
+   ],
+   "ease": "out"
+  },
+  {
+   "frames": 1,
+   "clip": "H",
+   "src": [
+    0.7,
+    0.72
+   ],
+   "fx": "sketch"
+  },
+  {
+   "frames": 1,
+   "clip": "H",
+   "src": [
+    0.72,
+    0.74
+   ]
+  },
+  {
+   "frames": 1,
+   "clip": "H",
+   "src": [
+    0.74,
+    0.76
+   ],
+   "fx": "pink"
+  },
+  {
+   "frames": 1,
+   "clip": "H",
+   "fx": "black"
+  },
+  {
+   "frames": 1,
+   "clip": "I",
+   "src": [
+    0,
+    0.05
+   ],
+   "fx": "streak_gray"
+  },
+  {
+   "frames": 15,
+   "clip": "I",
+   "src": [
+    0.05,
+    0.5
+   ],
+   "ease": "out",
+   "flicker": 0.12,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "bloom_end": 2
+  }
+ ],
+ "_notes": {
+  "clips": "[path, start_sec, end_sec] of RAW source. A=dark/ceiling/lights, B/C/D/E=4 varied shots (close, back, side, wide), F=hero low-angle (slow-mo), G=wide shot (gets HUD), H=exercise shot, I=hero #2 (ending)",
+  "src": "portion [0..1] of the clip used by the segment",
+  "ease": "out = fast start -> slow end (ramp out of a cut)",
+  "audio_offset": "if the song must start at second X, pre-trim it: ffmpeg -ss X -i SONG.mp3 -t 5 song_cut.wav"
+ },
+ "audio_start": 0
+}
