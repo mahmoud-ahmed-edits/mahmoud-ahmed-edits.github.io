@@ -214,10 +214,19 @@
     document.querySelectorAll('.float-text').forEach(splitWords);
 
     // --- Reveal on scroll ---
+    // After an element has faded in, mark it "revealed" so the slow reveal
+    // transition and its stagger delay stop affecting hover effects.
+    function reveal(el) {
+        el.classList.add('visible');
+        const delay = parseFloat(el.style.getPropertyValue('--delay')) || 0;
+        setTimeout(() => el.classList.add('revealed'), (delay + 1.2) * 1000);
+    }
+
     const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
-            entry.target.classList.add(entry.target.classList.contains('float-text') ? 'in' : 'visible');
+            if (entry.target.classList.contains('float-text')) entry.target.classList.add('in');
+            else reveal(entry.target);
             io.unobserve(entry.target);
         });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
@@ -234,7 +243,7 @@
 
     const heroName = document.querySelector('.hero-name');
     requestAnimationFrame(() => {
-        document.querySelectorAll('.hero-section .reveal').forEach(el => el.classList.add('visible'));
+        document.querySelectorAll('.hero-section .reveal').forEach(reveal);
         if (heroName) {
             heroName.querySelectorAll('.word').forEach((w, i) => w.style.setProperty('--d', `${0.35 + i * 0.16}s`));
             heroName.classList.add('in');

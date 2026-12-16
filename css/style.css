@@ -358,6 +358,7 @@ h1, h2, h3, h4 {
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
+    contain: strict;
 }
 
 .beam {
@@ -372,6 +373,8 @@ h1, h2, h3, h4 {
             transparent 14% 19%);
     filter: blur(22px);
     transform-origin: 30% 0%;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
 }
 
 .beam-1 {
@@ -397,6 +400,8 @@ h1, h2, h3, h4 {
     filter: blur(28px);
     opacity: 0.7;
     animation: leafSway 14s ease-in-out infinite alternate;
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
 @keyframes curtain {
@@ -435,7 +440,9 @@ h1, h2, h3, h4 {
 .float-text .word {
     display: inline-block;
     white-space: nowrap;
-    text-shadow: 0 6px 10px var(--float-shadow);
+    text-shadow: 0 10px 16px var(--float-shadow);
+    will-change: transform, translate;
+    backface-visibility: hidden;
 }
 
 .js .float-text .word {
@@ -458,21 +465,17 @@ h1, h2, h3, h4 {
 }
 
 @keyframes floaty {
-    0%, 100% {
-        translate: 0 0;
-        text-shadow: 0 6px 10px var(--float-shadow);
-    }
-    50% {
-        translate: 0 -7px;
-        text-shadow: 0 16px 20px var(--float-shadow);
-    }
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
 }
 
 /* Same floating drop shadow, softer, for the supporting text
    so it stays readable on the light backgrounds */
 .float-soft {
-    text-shadow: 0 3px 8px var(--float-shadow-soft);
+    text-shadow: 0 6px 12px var(--float-shadow-soft);
     animation: floatySoft 7s ease-in-out infinite;
+    will-change: translate;
+    backface-visibility: hidden;
 }
 
 .float-soft:nth-of-type(2n) {
@@ -480,14 +483,8 @@ h1, h2, h3, h4 {
 }
 
 @keyframes floatySoft {
-    0%, 100% {
-        translate: 0 0;
-        text-shadow: 0 3px 8px var(--float-shadow-soft);
-    }
-    50% {
-        translate: 0 -4px;
-        text-shadow: 0 10px 14px var(--float-shadow-soft);
-    }
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -4px; }
 }
 
 /* Soft reveal for everything else */
@@ -495,6 +492,13 @@ h1, h2, h3, h4 {
 .js .animate-on-scroll {
     opacity: 0;
     transform: translateY(28px);
+}
+
+/* The reveal transition (with its stagger delay) applies only until the
+   element has finished appearing; after that each element's own hover
+   transitions take over, with no leftover delay. */
+html.js .reveal:not(.revealed),
+html.js .animate-on-scroll:not(.revealed) {
     transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
     transition-delay: var(--delay, 0s);
 }
