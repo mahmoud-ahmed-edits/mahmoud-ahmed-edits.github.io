@@ -1261,6 +1261,19 @@ html:not(.js) mark {
     transition: background-color 0.4s ease, color 0.4s ease, transform 0.5s var(--ease), border-color 0.4s ease;
 }
 
+.social-links a.cv-link {
+    width: auto;
+    padding: 0 1.15rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    border-color: rgba(255, 214, 160, 0.55);
+    color: var(--sun);
+}
+
 .social-links a:hover {
     background: var(--sun);
     border-color: var(--sun);
