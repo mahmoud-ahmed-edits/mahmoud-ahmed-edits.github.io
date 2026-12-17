@@ -1500,6 +1500,40 @@ html[lang="ar"] body * {
     letter-spacing: 0 !important;
 }
 
+/* After a language switch, highlights show at once instead of redrawing */
+html.lang-live .hl::after {
+    animation: none;
+    transform: skewX(-12deg) scaleX(1);
+}
+
+html.lang-live .about-text.visible mark {
+    transition: none;
+}
+
+/* Right-to-left: bars and highlights grow from the right */
+html[dir="rtl"] .scroll-progress,
+html[dir="rtl"] .hl::after {
+    transform-origin: right center;
+}
+
+html[dir="rtl"] mark {
+    background-position: right top;
+}
+
+html[dir="rtl"] .nav-links a:not(.btn-nav)::after {
+    transform-origin: left;
+}
+
+html[dir="rtl"] .nav-links a:not(.btn-nav):hover::after {
+    transform-origin: right;
+}
+
+/* Keep "4+" reading as 4+ inside Arabic text */
+.badge-num {
+    unicode-bidi: isolate;
+    direction: ltr;
+}
+
 html[lang="ar"] .eyebrow {
     font-size: 0.9rem;
 }
