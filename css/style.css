@@ -443,14 +443,23 @@ h1, h2, h3, h4 {
     transform: translateY(45%) scale(0.96);
 }
 
+/* The finished state is set here instead of relying on the animation's
+   "forwards" fill: Safari on iPhone drops that fill once the floating
+   animation starts, leaving the words stuck low, on top of the next line. */
 .js .float-text.in .word {
+    opacity: 1;
+    transform: none;
     animation:
-        wordIn 1.3s var(--ease) forwards,
+        wordIn 1.3s var(--ease) backwards,
         floaty 6.5s ease-in-out infinite;
     animation-delay: var(--d, 0s), calc(var(--d, 0s) + 1.3s);
 }
 
 @keyframes wordIn {
+    from {
+        opacity: 0;
+        transform: translateY(45%) scale(0.96);
+    }
     to {
         opacity: 1;
         transform: none;
@@ -712,9 +721,9 @@ h1, h2, h3, h4 {
     border-radius: 0.14em;
     z-index: -1;
     box-shadow: 0 4px 12px -4px rgba(201, 119, 47, 0.55);
-    transform: skewX(-12deg) scaleX(0);
+    transform: skewX(-12deg) scaleX(1);
     transform-origin: left center;
-    animation: hlDraw 1s var(--ease) 1.1s forwards;
+    animation: hlDraw 1s var(--ease) 1.1s backwards;
 }
 
 [data-theme="dark"] .hl::after {
@@ -723,6 +732,7 @@ h1, h2, h3, h4 {
 }
 
 @keyframes hlDraw {
+    from { transform: skewX(-12deg) scaleX(0); }
     to { transform: skewX(-12deg) scaleX(1); }
 }
 
