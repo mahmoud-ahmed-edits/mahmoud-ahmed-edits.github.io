@@ -624,52 +624,43 @@ h1, h2, h3, h4 {
     align-self: center;
 }
 
+/* gradient text, no pill behind it */
 .experience-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--f-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 600;
-    color: #171516;
-    padding: 0.6rem 1.2rem;
-    border-radius: 999px;
-    margin-bottom: 1.6rem;
-    /* liquid glass */
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    -webkit-backdrop-filter: blur(14px) saturate(1.6);
-    backdrop-filter: blur(14px) saturate(1.6);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        inset 0 -1px 0 rgba(23, 21, 22, 0.06),
-        0 10px 28px -12px rgba(23, 21, 22, 0.45);
-}
-
-[data-theme="dark"] .experience-badge {
-    color: #f7f4f1;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
-    border-color: rgba(255, 255, 255, 0.22);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        0 10px 28px -12px rgba(0, 0, 0, 0.7);
-}
-
-.rec-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #e53a2b;
-    box-shadow: 0 0 8px rgba(229, 58, 43, 0.7);
     display: inline-block;
-    animation: rec 1.6s ease-in-out infinite;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    margin-bottom: 1.2rem;
 }
 
-@keyframes rec {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
+.experience-badge > span {
+    display: inline-block;
+    padding-block: 0.08em;
+    background: linear-gradient(95deg, #171516 10%, #5c2a08 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+[data-theme="dark"] .experience-badge > span {
+    background-image: linear-gradient(95deg, #fff3e2 5%, #fdd5a1 45%, #f09a45 100%);
+}
+
+.badge-num {
+    font-size: 1.5em;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+html[dir="rtl"] .experience-badge > span {
+    background-image: linear-gradient(265deg, #171516 10%, #5c2a08 95%);
+}
+
+html[dir="rtl"][data-theme="dark"] .experience-badge > span {
+    background-image: linear-gradient(265deg, #fff3e2 5%, #fdd5a1 45%, #f09a45 100%);
 }
 
 .hero-hello {
@@ -1542,6 +1533,30 @@ html[dir="rtl"] .nav-links a:not(.btn-nav):hover::after {
 .badge-num {
     unicode-bidi: isolate;
     direction: ltr;
+}
+
+/* Arabic letters are taller than Latin ones: give the hero name room so the
+   hamza of "أحمد" never touches the line above, and keep the marker under
+   "محرر فيديو" instead of across the top of it */
+html[lang="ar"] .hero-hello {
+    margin-bottom: 0.35rem;
+}
+
+html[lang="ar"] .hero-name {
+    line-height: 1.35;
+    margin-bottom: 0.7rem;
+}
+
+@media (min-width: 769px) {
+    html[lang="ar"] .hero-name {
+        margin-top: -0.15em;
+    }
+}
+
+html[lang="ar"] .hl::after {
+    top: auto;
+    bottom: 0.12em;
+    height: 0.55em;
 }
 
 html[lang="ar"] .eyebrow {
