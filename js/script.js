@@ -3,7 +3,7 @@
     const root = document.documentElement;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // --- Theme toggle (light by default, remembers the visitor's choice) ---
+    // --- Theme toggle (dark by default, remembers the visitor's choice) ---
     const themeBtn = document.getElementById('theme-toggle');
     const themeIcon = themeBtn ? themeBtn.querySelector('i') : null;
     const themeColor = document.querySelector('meta[name="theme-color"]');
