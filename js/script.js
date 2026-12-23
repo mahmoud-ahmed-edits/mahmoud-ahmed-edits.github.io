@@ -131,7 +131,11 @@
             el.innerHTML = html;
             if (live && el.classList.contains('float-text')) {
                 splitWords(el);
-                el.classList.add('in');
+                // Headings already on screen swap text in place (no replayed
+                // entrance); the rest still animate in when scrolled to.
+                if (el.classList.contains('in')) {
+                    el.querySelectorAll('.word').forEach(w => w.style.setProperty('--d', '-1.3s'));
+                }
             }
         });
         if (langBtn) {
@@ -142,10 +146,48 @@
         }
     }
 
+    // Load the Arabic font ahead of time so switching never shows a font swap.
+    const AR_SAMPLE = 'محمود أحمد';
+    function loadArabicFont() {
+        if (!document.fonts || !document.fonts.load) return Promise.resolve();
+        return Promise.all(['400', '500', '600', '700', '800']
+            .map(wt => document.fonts.load(`${wt} 16px Cairo`, AR_SAMPLE).catch(() => { })));
+    }
+    window.addEventListener('load', () => setTimeout(loadArabicFont, 300));
+
+    // Keep the part of the page being read in place when the text length changes.
+    function keepScrollAnchor(change) {
+        const top = 80;
+        const anchor = i18nEls.find(el => {
+            const r = el.getBoundingClientRect();
+            return r.height > 0 && r.bottom > top;
+        });
+        const before = anchor ? anchor.getBoundingClientRect().top : 0;
+        change();
+        if (anchor && window.scrollY > 0) {
+            const diff = anchor.getBoundingClientRect().top - before;
+            if (Math.abs(diff) > 1) {
+                root.style.scrollBehavior = 'auto';
+                window.scrollTo(0, window.scrollY + diff);
+                root.style.scrollBehavior = '';
+            }
+        }
+    }
+
     if (langBtn) {
+        let switching = false;
         langBtn.addEventListener('click', () => {
+            if (switching) return;
+            switching = true;
             const next = root.getAttribute('lang') === 'ar' ? 'en' : 'ar';
-            applyLang(next, true);
+            const ready = next === 'ar'
+                ? Promise.race([loadArabicFont(), new Promise(r => setTimeout(r, 1200))])
+                : Promise.resolve();
+            ready.then(() => {
+                root.classList.add('lang-live');
+                keepScrollAnchor(() => applyLang(next, true));
+                switching = false;
+            });
         });
     }
 
