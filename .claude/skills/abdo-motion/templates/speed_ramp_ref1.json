@@ -1,0 +1,12 @@
+{
+  "bpm": 120, "beat_sec": 0.5, "bar_sec": 2.0, "duration": 15.0,
+  "note": "transition = peak of speed curve, sits exactly on the cut/beat",
+  "transitions_sec": [0.47, 1.03, 2.04, 4.0, 5.51, 6.04, 8.04, 9.14, 10.01, 10.54, 11.04, 11.51, 12.0, 12.5, 13.05, 13.55, 14.05, 14.55],
+  "ramp": {"slow_speed_pct": [20, 35], "peak_speed_pct": [400, 800], "ramp_in_sec": 0.25, "ramp_out_sec": 0.4, "motion_blur": true},
+  "sections": [
+    {"t": [0, 1], "name": "intro", "cut_every": "~0.5s", "feel": "two fast whips"},
+    {"t": [1, 8], "name": "build", "cut_every": "2s (one bar)", "feel": "fast in -> long slow hold -> fast out"},
+    {"t": [8, 11.5], "name": "pre-drop", "cut_every": "1s then 0.5s"},
+    {"t": [11.5, 15], "name": "drop", "cut_every": "0.5s (every beat)", "feel": "ramp on every beat"}
+  ]
+}
